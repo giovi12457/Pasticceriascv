@@ -1,0 +1,588 @@
+
+:root{
+--gold:#c79a43;
+--gold-soft:#e8d3a4;
+--brown:#5a3e2b;
+--brown-deep:#24150f;
+--cream:#fbf5ed;
+--cream-strong:#f3eadb;
+--white:#ffffff;
+--text:#2f241f;
+--muted:#6f625a;
+--border:rgba(90,62,43,.12);
+--shadow:0 20px 60px rgba(37,21,15,.12);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+
+body{
+font-family:Inter,sans-serif;
+background:
+radial-gradient(circle at top left,rgba(199,154,67,.14),transparent 28%),
+linear-gradient(180deg,#fdf9f3 0%,#fbf5ed 48%,#f6efe6 100%);
+color:var(--text);
+line-height:1.6;
+}
+
+img{max-width:100%;display:block}
+
+a{color:inherit}
+
+h1,h2,h3,h4{
+font-family:'Playfair Display',serif;
+line-height:1.1;
+letter-spacing:-.02em;
+}
+
+p{color:var(--muted)}
+
+main{overflow:hidden}
+
+#navbar{
+position:fixed;
+top:18px;
+left:50%;
+transform:translateX(-50%);
+width:min(1180px,calc(100% - 32px));
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:14px 22px;
+background:rgba(255,255,255,.72);
+border:1px solid rgba(255,255,255,.55);
+border-radius:22px;
+backdrop-filter:blur(14px);
+box-shadow:0 14px 40px rgba(36,21,15,.08);
+z-index:1000;
+transition:all .25s ease;
+}
+
+#navbar.scrolled{
+background:rgba(255,255,255,.92);
+box-shadow:0 18px 45px rgba(36,21,15,.12);
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:14px;
+text-decoration:none;
+min-width:0;
+}
+
+.brand img{
+width:52px;
+height:52px;
+object-fit:cover;
+border-radius:16px;
+box-shadow:0 10px 24px rgba(36,21,15,.16);
+}
+
+.brand span{
+display:flex;
+flex-direction:column;
+}
+
+.brand strong{
+font-size:1rem;
+letter-spacing:.02em;
+}
+
+.brand small{
+font-size:.78rem;
+color:var(--muted);
+}
+
+.nav-links{
+display:flex;
+align-items:center;
+gap:28px;
+list-style:none;
+}
+
+.nav-links a{
+text-decoration:none;
+font-size:.95rem;
+font-weight:500;
+color:var(--text);
+transition:color .2s ease;
+}
+
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--gold)}
+
+.nav-cta{
+text-decoration:none;
+padding:12px 18px;
+border-radius:999px;
+background:var(--text);
+color:var(--white);
+font-size:.92rem;
+font-weight:600;
+box-shadow:0 10px 20px rgba(47,36,31,.15);
+}
+
+.hero{
+position:relative;
+min-height:100vh;
+padding:150px 10% 90px;
+display:flex;
+align-items:center;
+justify-content:center;
+background:url('https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=luxury%20sicilian%20pastry%20shop%20showcase%2C%20artisan%20cannoli%20cassata%20and%20elegant%20desserts%20on%20marble%20counter%2C%20warm%20cinematic%20golden%20light%2C%20premium%20editorial%20photography%2C%20ultra%20realistic%2C%20high%20detail&image_size=landscape_16_9') center/cover;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+inset:0;
+background:
+linear-gradient(90deg,rgba(36,21,15,.8) 0%,rgba(36,21,15,.58) 48%,rgba(36,21,15,.4) 100%),
+linear-gradient(180deg,rgba(36,21,15,.18) 0%,rgba(36,21,15,.45) 100%);
+}
+
+.hero-content{
+position:relative;
+z-index:1;
+width:min(920px,100%);
+padding:48px;
+border-radius:32px;
+background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.08));
+border:1px solid rgba(255,255,255,.18);
+backdrop-filter:blur(8px);
+box-shadow:var(--shadow);
+color:var(--white);
+}
+
+.eyebrow{
+display:inline-flex;
+align-items:center;
+gap:10px;
+text-transform:uppercase;
+letter-spacing:.18em;
+font-size:.77rem;
+font-weight:700;
+color:var(--gold-soft);
+margin-bottom:18px;
+}
+
+.eyebrow::before{
+content:"";
+width:42px;
+height:1px;
+background:currentColor;
+opacity:.7;
+}
+
+.hero h1{
+font-size:clamp(3rem,6vw,5.4rem);
+max-width:11ch;
+margin-bottom:20px;
+}
+
+.hero-lead{
+max-width:640px;
+font-size:1.08rem;
+color:rgba(255,255,255,.82);
+}
+
+.hero-actions{
+display:flex;
+flex-wrap:wrap;
+gap:14px;
+margin-top:34px;
+}
+
+.btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+padding:15px 28px;
+border-radius:999px;
+background:linear-gradient(135deg,var(--gold),#b88327);
+color:var(--white);
+text-decoration:none;
+font-weight:700;
+box-shadow:0 16px 30px rgba(199,154,67,.28);
+transition:transform .25s ease,box-shadow .25s ease,background .25s ease;
+}
+
+.btn:hover,.btn:focus-visible{
+transform:translateY(-2px);
+box-shadow:0 20px 36px rgba(199,154,67,.34);
+}
+
+.btn-secondary{
+background:rgba(255,255,255,.1);
+border:1px solid rgba(255,255,255,.26);
+box-shadow:none;
+}
+
+.hero-highlights{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:18px;
+margin-top:38px;
+}
+
+.hero-highlights div{
+padding:18px 20px;
+border-radius:22px;
+background:rgba(255,255,255,.09);
+border:1px solid rgba(255,255,255,.14);
+}
+
+.hero-highlights strong{
+display:block;
+font-size:1.6rem;
+margin-bottom:6px;
+}
+
+.hero-highlights span{
+font-size:.92rem;
+color:rgba(255,255,255,.74);
+}
+
+.section{
+padding:110px 10%;
+}
+
+.section-heading{
+max-width:760px;
+margin:0 auto 48px;
+text-align:center;
+}
+
+.section-heading h2{
+font-size:clamp(2rem,4vw,3.3rem);
+margin-bottom:14px;
+}
+
+.section-heading p:last-child{
+font-size:1.02rem;
+}
+
+.section-story{
+padding-top:90px;
+}
+
+.story-grid{
+display:grid;
+grid-template-columns:1.05fr .95fr;
+gap:36px;
+align-items:center;
+max-width:1180px;
+margin:0 auto;
+}
+
+.story-copy{
+display:grid;
+gap:20px;
+}
+
+.story-copy p{
+font-size:1.05rem;
+}
+
+.story-note{
+padding:26px 28px;
+background:rgba(255,255,255,.72);
+border:1px solid var(--border);
+border-radius:28px;
+box-shadow:var(--shadow);
+}
+
+.story-note strong{
+display:block;
+font-size:1.1rem;
+margin-bottom:6px;
+}
+
+.story-media{
+position:relative;
+}
+
+.story-media img{
+width:100%;
+height:560px;
+object-fit:cover;
+border-radius:32px;
+box-shadow:var(--shadow);
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:22px;
+padding:0 10% 30px;
+max-width:1280px;
+margin:0 auto;
+}
+
+.stat-card{
+padding:32px 24px;
+text-align:center;
+background:rgba(255,255,255,.82);
+border:1px solid var(--border);
+border-radius:28px;
+box-shadow:0 16px 40px rgba(37,21,15,.08);
+}
+
+.stat-card span{
+display:block;
+font-size:3rem;
+font-weight:800;
+line-height:1;
+margin-bottom:12px;
+color:var(--gold);
+}
+
+.stat-card p{
+font-size:.98rem;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:24px;
+max-width:1280px;
+margin:0 auto;
+}
+
+.card{
+background:rgba(255,255,255,.85);
+border-radius:30px;
+overflow:hidden;
+border:1px solid var(--border);
+box-shadow:0 18px 40px rgba(37,21,15,.08);
+transition:transform .3s ease,box-shadow .3s ease;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 24px 48px rgba(37,21,15,.12);
+}
+
+.card img{
+width:100%;
+height:250px;
+object-fit:cover;
+}
+
+.card-body{
+padding:24px;
+}
+
+.card h3{
+font-size:1.5rem;
+margin-bottom:12px;
+}
+
+.card p{
+font-size:.98rem;
+}
+
+.gallery-section{
+padding-top:80px;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:1.2fr .8fr .8fr;
+gap:18px;
+max-width:1280px;
+margin:0 auto;
+}
+
+.gallery-item{
+position:relative;
+overflow:hidden;
+min-height:320px;
+border-radius:28px;
+box-shadow:var(--shadow);
+}
+
+.gallery-item.large{
+grid-row:span 2;
+min-height:658px;
+}
+
+.gallery-item img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:transform .5s ease;
+}
+
+.gallery-item::after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(180deg,transparent 35%,rgba(36,21,15,.68) 100%);
+}
+
+.gallery-item:hover img{
+transform:scale(1.04);
+}
+
+.gallery-item figcaption{
+position:absolute;
+left:22px;
+right:22px;
+bottom:20px;
+z-index:1;
+color:var(--white);
+font-size:.96rem;
+}
+
+.testimonials{
+position:relative;
+}
+
+.testimonial-grid{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:22px;
+max-width:1180px;
+margin:0 auto;
+}
+
+.testimonial{
+padding:30px 28px;
+background:rgba(255,255,255,.84);
+border:1px solid var(--border);
+border-radius:28px;
+box-shadow:0 16px 40px rgba(37,21,15,.08);
+}
+
+.testimonial span{
+display:block;
+margin-bottom:14px;
+letter-spacing:.12em;
+color:var(--gold);
+}
+
+.testimonial p{
+margin-bottom:18px;
+font-size:1rem;
+}
+
+.testimonial strong{
+font-size:.95rem;
+color:var(--text);
+}
+
+.cta{
+margin:20px 10% 90px;
+padding:72px 8%;
+text-align:center;
+color:var(--white);
+background:
+linear-gradient(135deg,rgba(90,62,43,.9),rgba(36,21,15,.88)),
+url('https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=elegant%20italian%20pastry%20boutique%20interior%20with%20luxury%20dessert%20display%2C%20warm%20ambient%20lighting%2C%20premium%20editorial%20photography%2C%20ultra%20realistic%2C%20high%20detail&image_size=landscape_16_9') center/cover;
+border-radius:36px;
+box-shadow:var(--shadow);
+}
+
+.cta .eyebrow{
+justify-content:center;
+color:var(--gold-soft);
+}
+
+.cta .eyebrow::before{background:currentColor}
+
+.cta h2{
+font-size:clamp(2rem,4vw,3.4rem);
+margin-bottom:14px;
+}
+
+.cta p{
+max-width:700px;
+margin:0 auto;
+color:rgba(255,255,255,.78);
+}
+
+.cta .btn{margin-top:30px}
+
+footer{
+padding:0 10% 70px;
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:1.2fr .8fr .8fr;
+gap:24px;
+padding:36px 38px;
+background:var(--brown-deep);
+color:var(--white);
+border-radius:30px;
+box-shadow:var(--shadow);
+}
+
+.footer-grid p{
+color:rgba(255,255,255,.72);
+}
+
+.footer-grid h3,.footer-grid h4{
+margin-bottom:10px;
+}
+
+@media(max-width:1100px){
+.nav-links{gap:18px}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gallery-item.large{grid-row:auto;min-height:320px}
+.story-grid,.testimonial-grid,.footer-grid{grid-template-columns:1fr}
+.story-media img{height:420px}
+}
+
+@media(max-width:820px){
+#navbar{
+top:12px;
+padding:12px 16px;
+width:calc(100% - 20px);
+gap:12px;
+}
+
+.nav-links,.nav-cta{display:none}
+
+.hero{
+padding:130px 20px 70px;
+min-height:auto;
+}
+
+.hero-content{
+padding:32px 24px;
+border-radius:26px;
+}
+
+.hero h1{max-width:13ch}
+
+.hero-highlights,.stats,.testimonial-grid,.cards,.gallery{
+grid-template-columns:1fr;
+}
+
+.section,.stats,footer{
+padding-left:20px;
+padding-right:20px;
+}
+
+.cta{
+margin:10px 20px 70px;
+padding:56px 24px;
+}
+}
+
+@media(max-width:560px){
+.brand img{
+width:44px;
+height:44px;
+border-radius:14px;
+}
+
+.brand strong{font-size:.92rem}
+.brand small{font-size:.72rem}
+.hero h1{font-size:2.6rem}
+.section-heading h2,.cta h2{font-size:2rem}
+.story-media img,.gallery-item,.gallery-item.large{min-height:280px;height:280px}
+.stat-card span{font-size:2.4rem}
+}
